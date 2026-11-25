@@ -177,6 +177,14 @@ class FakeWorld:
         return ("aws %s %s" % (op, key)).strip()
 
     @staticmethod
+    def _collection(obj):
+        if obj["kind"] == "PersistentVolume":
+            return "/api/v1/persistentvolumes"
+        if obj["kind"] == "PersistentVolumeClaim":
+            return "/api/v1/namespaces/%s/persistentvolumeclaims" % obj["metadata"]["namespace"]
+        raise AssertionError("the tool created a %s" % obj["kind"])
+
+    @staticmethod
     def _strip_kube_globals(args):
         context = namespace = None
         args = list(args)
@@ -202,8 +210,10 @@ class FakeWorld:
             self._patch(resource, name, namespace, json.loads(args[6]))
             return ""
         if verb == "create":
-            assert args[1:3] == ["-f", "-"], args
-            return json.dumps(self._create(json.loads(stdin)))
+            obj = json.loads(stdin)
+            assert args[1] == "--raw" and args[3:] == ["-f", "-"], args
+            assert args[2] == self._collection(obj), (args[2], obj["kind"])
+            return json.dumps(self._create(obj))
         if verb == "delete":
             resource, name = RESOURCES[args[1]], args[2]
             if resource != "persistentvolumeclaims":

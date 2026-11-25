@@ -2,6 +2,19 @@
 
 import json
 
+COLLECTIONS = {("v1", "PersistentVolume"): "persistentvolumes",
+               ("v1", "PersistentVolumeClaim"): "persistentvolumeclaims"}
+
+
+def collection_path(obj):
+    resource = COLLECTIONS.get((obj.get("apiVersion"), obj.get("kind")))
+    if resource is None:
+        raise ValueError("cannot create %s %s" % (obj.get("apiVersion"), obj.get("kind")))
+    namespace = obj["metadata"].get("namespace")
+    if namespace:
+        return "/api/v1/namespaces/%s/%s" % (namespace, resource)
+    return "/api/v1/%s" % resource
+
 
 class Kube:
     def __init__(self, executor, context=None):
@@ -30,7 +43,12 @@ class Kube:
                                      "-p", json.dumps(patch, sort_keys=True)))
 
     def create(self, obj):
-        out = self.executor.run(self._argv(None, "create", "-f", "-", "-o", "json"),
+        """POST the object as it is.
+
+        `kubectl create -f -` would rewrite an existing last-applied-configuration annotation with
+        the whole new object; --raw sends the body unchanged and prints the server's response.
+        """
+        out = self.executor.run(self._argv(None, "create", "--raw", collection_path(obj), "-f", "-"),
                                 stdin=json.dumps(obj, sort_keys=True))
         return json.loads(out) if out.strip() else None
 

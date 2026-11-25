@@ -75,13 +75,35 @@ class KubeTest(unittest.TestCase):
         self.assertEqual(rec.calls[0][0], ["kubectl", "-n", "monitoring", "patch", "statefulset", "prometheus",
                                            "--type", "merge", "-p", '{"spec": {"replicas": 0}}'])
 
-    def test_create_sends_the_object_on_stdin(self):
+    def test_create_posts_the_object_on_stdin_to_its_collection(self):
         rec = Recorder(json.dumps({"metadata": {"name": "pv-b", "uid": "u1"}}))
-        created = Kube(rec).create({"kind": "PersistentVolume", "metadata": {"name": "pv-b"}})
+        created = Kube(rec, context="ctx").create(
+            {"apiVersion": "v1", "kind": "PersistentVolume", "metadata": {"name": "pv-b"}})
         self.assertEqual(created["metadata"]["uid"], "u1")
         argv, stdin = rec.calls[0]
-        self.assertEqual(argv, ["kubectl", "create", "-f", "-", "-o", "json"])
-        self.assertEqual(json.loads(stdin), {"kind": "PersistentVolume", "metadata": {"name": "pv-b"}})
+        self.assertEqual(argv, ["kubectl", "--context", "ctx", "create", "--raw", "/api/v1/persistentvolumes",
+                                "-f", "-"])
+        self.assertEqual(json.loads(stdin), {"apiVersion": "v1", "kind": "PersistentVolume",
+                                             "metadata": {"name": "pv-b"}})
+
+    def test_create_posts_a_claim_as_is_so_kubectl_keeps_its_last_applied_configuration(self):
+        # Plain `kubectl create -f -` rewrites an existing last-applied-configuration annotation
+        # with the whole new object, volumeName included; a later `kubectl apply` of the user's
+        # own manifest would then try to remove volumeName, which is immutable.
+        rec = Recorder(json.dumps({"metadata": {"name": "data"}}))
+        claim = {"apiVersion": "v1", "kind": "PersistentVolumeClaim",
+                 "metadata": {"name": "data", "namespace": "monitoring",
+                              "annotations": {"kubectl.kubernetes.io/last-applied-configuration": "{}"}},
+                 "spec": {"volumeName": "pv-az-vol-1"}}
+        Kube(rec).create(claim)
+        argv, stdin = rec.calls[0]
+        self.assertEqual(argv, ["kubectl", "create", "--raw",
+                                "/api/v1/namespaces/monitoring/persistentvolumeclaims", "-f", "-"])
+        self.assertEqual(json.loads(stdin), claim)
+
+    def test_create_refuses_kinds_it_has_no_path_for(self):
+        with self.assertRaises(ValueError):
+            Kube(Recorder("")).create({"apiVersion": "apps/v1", "kind": "StatefulSet", "metadata": {"name": "a"}})
 
     def test_delete_does_not_block_on_finalizers(self):
         rec = Recorder("")
