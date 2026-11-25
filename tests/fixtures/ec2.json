@@ -1,0 +1,70 @@
+{
+  "Volumes": [
+    {
+      "Attachments": [],
+      "AvailabilityZone": "us-east-1a",
+      "CreateTime": "2026-10-01T12:00:03.512000+00:00",
+      "Encrypted": true,
+      "KmsKeyId": "arn:aws:kms:us-east-1:111122223333:key/1a2b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d",
+      "Size": 100,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0aaa1111bbbb2222c",
+      "Iops": 6000,
+      "Tags": [
+        {"Key": "CSIVolumeName", "Value": "pvc-5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f"},
+        {"Key": "ebs.csi.aws.com/cluster", "Value": "true"},
+        {"Key": "kubernetes.io/created-for/pv/name", "Value": "pvc-5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f"},
+        {"Key": "kubernetes.io/created-for/pvc/name", "Value": "data-prometheus-0"},
+        {"Key": "kubernetes.io/created-for/pvc/namespace", "Value": "monitoring"},
+        {"Key": "team", "Value": "observability"},
+        {"Key": "aws:backup:source-resource", "Value": "arn:aws:ec2:us-east-1:111122223333:volume/vol-0aaa1111bbbb2222c"}
+      ],
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Throughput": 250
+    },
+    {
+      "Attachments": [
+        {
+          "AttachTime": "2026-11-23T06:06:20+00:00",
+          "Device": "/dev/xvdaa",
+          "InstanceId": "i-0b2b2b2b2b2b2b220",
+          "State": "attached",
+          "VolumeId": "vol-0bbb3333cccc4444d",
+          "DeleteOnTermination": false
+        }
+      ],
+      "AvailabilityZone": "us-east-1b",
+      "CreateTime": "2026-10-01T12:00:58.100000+00:00",
+      "Encrypted": false,
+      "Size": 10,
+      "SnapshotId": "",
+      "State": "in-use",
+      "VolumeId": "vol-0bbb3333cccc4444d",
+      "Iops": 3000,
+      "Tags": [
+        {"Key": "CSIVolumeName", "Value": "pvc-7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e"},
+        {"Key": "ebs.csi.aws.com/cluster", "Value": "true"}
+      ],
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Throughput": 125
+    },
+    {
+      "Attachments": [],
+      "AvailabilityZone": "us-east-1a",
+      "CreateTime": "2026-10-02T07:59:59.000000+00:00",
+      "Encrypted": false,
+      "Size": 20,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0ccc5555dddd6666e",
+      "Iops": 3000,
+      "Tags": [{"Key": "CSIVolumeName", "Value": "pvc-3c3c3c3c-4d4d-4e4e-8f8f-1a1a1a1a1a1a"}],
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Throughput": 125
+    }
+  ]
+}
