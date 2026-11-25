@@ -291,6 +291,20 @@ class RollbackTest(unittest.TestCase):
         self.assertTrue(tags_of(world.snapshots[SNAPSHOT])["pv-az/abandoned"])
         self.assertEqual(world.obj("statefulset", "prometheus", "monitoring")["spec"]["replicas"], 1)
 
+    def test_claim_is_not_deleted_when_the_old_pv_is_no_longer_retain(self):
+        world = FakeWorld()
+        original = world._create_volume
+
+        def and_flip_policy(params):
+            world.obj("pv", OLD_PV)["spec"]["persistentVolumeReclaimPolicy"] = "Delete"
+            return original(params)
+
+        world._create_volume = and_flip_policy
+        code, report = relocate(world, "--apply")
+        self.assertEqual((report["result"], report["failed_step"]), ("rolled-back", "delete-claim"))
+        self.assertNotIn("kubectl delete persistentvolumeclaims data-prometheus-0", world.mutations())
+        self.assertEqual(world.deleted_volumes, [])
+
     def test_failure_after_the_claim_is_deleted_leaves_the_workload_stopped(self):
         world = FakeWorld()
         world.fail("kubectl create PersistentVolume ")

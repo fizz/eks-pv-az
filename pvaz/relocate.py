@@ -402,7 +402,9 @@ class Relocation:
         reason = self.stale_reason(self._snapshot(self.snapshot_id))
         if reason is None:
             return False
-        self._abandon([i for i in (self.snapshot_id, self.new_volume_id) if i])
+        copies = [v["VolumeId"] for v in self._tagged("describe-volumes", "Volumes", [
+            {"Name": "tag:%s" % SOURCE_SNAPSHOT, "Values": [self.snapshot_id]}])]
+        self._abandon(sorted({self.snapshot_id, *copies, *([self.new_volume_id] if self.new_volume_id else [])}))
         self._mark({marks.SNAPSHOT: None, marks.NEW_VOLUME: None})
         self.snapshot_id = self.new_volume_id = None
         return reason
