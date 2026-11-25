@@ -5,6 +5,15 @@ field the test did not think about still sees a realistic value.
 """
 
 import copy
+import json
+import os
+
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+
+
+def load_fixture(name):
+    with open(os.path.join(FIXTURES, name)) as handle:
+        return json.load(handle)
 
 
 def node(name, zone, labels=None, taints=None, ready="True", unschedulable=False):
@@ -108,6 +117,65 @@ def pod(name, namespace="monitoring", claims=(), node_selector=None, affinity=No
             "message": "0/3 nodes are available: 3 node(s) had volume node affinity conflict.",
         }]
     return obj
+
+
+def ebs_pv(name, volume_id, zones, claim, key="topology.kubernetes.io/zone", reclaim="Delete",
+           size="10Gi", in_tree=False):
+    namespace, claim_name = claim
+    obj = {
+        "apiVersion": "v1",
+        "kind": "PersistentVolume",
+        "metadata": {
+            "name": name,
+            "uid": "uid-pv-" + name,
+            "annotations": {"pv.kubernetes.io/provisioned-by": "ebs.csi.aws.com"},
+            "finalizers": ["external-provisioner.volume.kubernetes.io/finalizer",
+                           "kubernetes.io/pv-protection"],
+        },
+        "spec": {
+            "accessModes": ["ReadWriteOnce"],
+            "capacity": {"storage": size},
+            "claimRef": {"apiVersion": "v1", "kind": "PersistentVolumeClaim", "name": claim_name,
+                         "namespace": namespace, "uid": "uid-pvc-" + claim_name},
+            "csi": {"driver": "ebs.csi.aws.com", "fsType": "ext4", "volumeHandle": volume_id},
+            "nodeAffinity": {"required": {"nodeSelectorTerms": [
+                {"matchExpressions": [{"key": key, "operator": "In", "values": list(zones)}]}]}},
+            "persistentVolumeReclaimPolicy": reclaim,
+            "storageClassName": "gp3",
+            "volumeMode": "Filesystem",
+        },
+        "status": {"phase": "Bound"},
+    }
+    if in_tree:
+        del obj["spec"]["csi"]
+        obj["metadata"]["annotations"] = {"pv.kubernetes.io/provisioned-by": "kubernetes.io/aws-ebs"}
+        obj["spec"]["awsElasticBlockStore"] = {"fsType": "ext4",
+                                               "volumeID": "aws://%s/%s" % (zones[0], volume_id)}
+    return obj
+
+
+def pvc(namespace, name, pv_name, size="10Gi"):
+    return {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+            "name": name,
+            "namespace": namespace,
+            "uid": "uid-pvc-" + name,
+            "annotations": {"pv.kubernetes.io/bind-completed": "yes",
+                            "pv.kubernetes.io/bound-by-controller": "yes",
+                            "volume.kubernetes.io/storage-provisioner": "ebs.csi.aws.com"},
+            "finalizers": ["kubernetes.io/pvc-protection"],
+        },
+        "spec": {
+            "accessModes": ["ReadWriteOnce"],
+            "resources": {"requests": {"storage": size}},
+            "storageClassName": "gp3",
+            "volumeMode": "Filesystem",
+            "volumeName": pv_name,
+        },
+        "status": {"accessModes": ["ReadWriteOnce"], "capacity": {"storage": size}, "phase": "Bound"},
+    }
 
 
 def required_affinity(*terms):

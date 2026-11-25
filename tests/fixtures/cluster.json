@@ -1,0 +1,562 @@
+{
+  "nodes": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "ip-10-0-2-20.ec2.internal",
+          "uid": "8b1c2d3e-0000-4000-8000-000000000220",
+          "creationTimestamp": "2026-11-23T06:02:11Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "arm64",
+            "beta.kubernetes.io/os": "linux",
+            "eks.amazonaws.com/nodegroup": "general",
+            "kubernetes.io/arch": "arm64",
+            "kubernetes.io/hostname": "ip-10-0-2-20.ec2.internal",
+            "kubernetes.io/os": "linux",
+            "node.kubernetes.io/instance-type": "m7g.large",
+            "topology.ebs.csi.aws.com/zone": "us-east-1b",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1b"
+          },
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "10.0.2.20",
+            "csi.volume.kubernetes.io/nodeid": "{\"ebs.csi.aws.com\":\"i-0b2b2b2b2b2b2b220\"}",
+            "node.alpha.kubernetes.io/ttl": "0"
+          }
+        },
+        "spec": {
+          "providerID": "aws:///us-east-1b/i-0b2b2b2b2b2b2b220"
+        },
+        "status": {
+          "allocatable": {"cpu": "1930m", "ephemeral-storage": "18242267924", "memory": "7134020Ki", "pods": "29"},
+          "capacity": {"cpu": "2", "ephemeral-storage": "20959212Ki", "memory": "8028996Ki", "pods": "29"},
+          "conditions": [
+            {"type": "MemoryPressure", "status": "False", "reason": "KubeletHasSufficientMemory", "message": "kubelet has sufficient memory available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:11Z"},
+            {"type": "DiskPressure", "status": "False", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:11Z"},
+            {"type": "PIDPressure", "status": "False", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:11Z"},
+            {"type": "Ready", "status": "True", "reason": "KubeletReady", "message": "kubelet is posting ready status", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:41Z"}
+          ],
+          "nodeInfo": {"architecture": "arm64", "kubeletVersion": "v1.34.2-eks-1234567", "operatingSystem": "linux"}
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "ip-10-0-2-21.ec2.internal",
+          "uid": "8b1c2d3e-0000-4000-8000-000000000221",
+          "creationTimestamp": "2026-11-23T06:02:15Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "arm64",
+            "beta.kubernetes.io/os": "linux",
+            "eks.amazonaws.com/nodegroup": "general",
+            "kubernetes.io/arch": "arm64",
+            "kubernetes.io/hostname": "ip-10-0-2-21.ec2.internal",
+            "kubernetes.io/os": "linux",
+            "node.kubernetes.io/instance-type": "m7g.large",
+            "topology.ebs.csi.aws.com/zone": "us-east-1b",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1b"
+          },
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "10.0.2.21",
+            "csi.volume.kubernetes.io/nodeid": "{\"ebs.csi.aws.com\":\"i-0b2b2b2b2b2b2b221\"}",
+            "node.alpha.kubernetes.io/ttl": "0"
+          }
+        },
+        "spec": {
+          "providerID": "aws:///us-east-1b/i-0b2b2b2b2b2b2b221"
+        },
+        "status": {
+          "allocatable": {"cpu": "1930m", "ephemeral-storage": "18242267924", "memory": "7134020Ki", "pods": "29"},
+          "capacity": {"cpu": "2", "ephemeral-storage": "20959212Ki", "memory": "8028996Ki", "pods": "29"},
+          "conditions": [
+            {"type": "MemoryPressure", "status": "False", "reason": "KubeletHasSufficientMemory", "message": "kubelet has sufficient memory available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:15Z"},
+            {"type": "DiskPressure", "status": "False", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:15Z"},
+            {"type": "PIDPressure", "status": "False", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:15Z"},
+            {"type": "Ready", "status": "True", "reason": "KubeletReady", "message": "kubelet is posting ready status", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:02:45Z"}
+          ],
+          "nodeInfo": {"architecture": "arm64", "kubeletVersion": "v1.34.2-eks-1234567", "operatingSystem": "linux"}
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "name": "ip-10-0-3-30.ec2.internal",
+          "uid": "8b1c2d3e-0000-4000-8000-000000000330",
+          "creationTimestamp": "2026-11-23T06:03:01Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "arm64",
+            "beta.kubernetes.io/os": "linux",
+            "eks.amazonaws.com/nodegroup": "general",
+            "kubernetes.io/arch": "arm64",
+            "kubernetes.io/hostname": "ip-10-0-3-30.ec2.internal",
+            "kubernetes.io/os": "linux",
+            "node.kubernetes.io/instance-type": "m7g.large",
+            "topology.ebs.csi.aws.com/zone": "us-east-1c",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1c"
+          },
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "10.0.3.30",
+            "csi.volume.kubernetes.io/nodeid": "{\"ebs.csi.aws.com\":\"i-0c3c3c3c3c3c3c330\"}",
+            "node.alpha.kubernetes.io/ttl": "0"
+          }
+        },
+        "spec": {
+          "providerID": "aws:///us-east-1c/i-0c3c3c3c3c3c3c330"
+        },
+        "status": {
+          "allocatable": {"cpu": "1930m", "ephemeral-storage": "18242267924", "memory": "7134020Ki", "pods": "29"},
+          "capacity": {"cpu": "2", "ephemeral-storage": "20959212Ki", "memory": "8028996Ki", "pods": "29"},
+          "conditions": [
+            {"type": "MemoryPressure", "status": "False", "reason": "KubeletHasSufficientMemory", "message": "kubelet has sufficient memory available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:03:01Z"},
+            {"type": "DiskPressure", "status": "False", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:03:01Z"},
+            {"type": "PIDPressure", "status": "False", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:03:01Z"},
+            {"type": "Ready", "status": "True", "reason": "KubeletReady", "message": "kubelet is posting ready status", "lastHeartbeatTime": "2026-11-25T09:00:00Z", "lastTransitionTime": "2026-11-23T06:03:31Z"}
+          ],
+          "nodeInfo": {"architecture": "arm64", "kubeletVersion": "v1.34.2-eks-1234567", "operatingSystem": "linux"}
+        }
+      }
+    ]
+  },
+  "persistentvolumes": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolume",
+        "metadata": {
+          "name": "pvc-5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f",
+          "uid": "2c3d4e5f-1111-4000-8000-00000000a001",
+          "creationTimestamp": "2026-10-01T12:00:05Z",
+          "annotations": {
+            "pv.kubernetes.io/provisioned-by": "ebs.csi.aws.com",
+            "volume.kubernetes.io/provisioner-deletion-secret-name": "",
+            "volume.kubernetes.io/provisioner-deletion-secret-namespace": ""
+          },
+          "finalizers": ["external-provisioner.volume.kubernetes.io/finalizer", "kubernetes.io/pv-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "capacity": {"storage": "100Gi"},
+          "claimRef": {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "name": "data-prometheus-0",
+            "namespace": "monitoring",
+            "resourceVersion": "4401",
+            "uid": "5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f"
+          },
+          "csi": {
+            "driver": "ebs.csi.aws.com",
+            "fsType": "ext4",
+            "volumeAttributes": {"storage.kubernetes.io/csiProvisionerIdentity": "1759320000000-1234-ebs.csi.aws.com"},
+            "volumeHandle": "vol-0aaa1111bbbb2222c"
+          },
+          "nodeAffinity": {
+            "required": {
+              "nodeSelectorTerms": [
+                {"matchExpressions": [{"key": "topology.kubernetes.io/zone", "operator": "In", "values": ["us-east-1a"]}]}
+              ]
+            }
+          },
+          "persistentVolumeReclaimPolicy": "Delete",
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem"
+        },
+        "status": {"phase": "Bound", "lastPhaseTransitionTime": "2026-10-01T12:00:05Z"}
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolume",
+        "metadata": {
+          "name": "pvc-7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e",
+          "uid": "2c3d4e5f-1111-4000-8000-00000000a002",
+          "creationTimestamp": "2026-10-01T12:01:00Z",
+          "annotations": {"pv.kubernetes.io/provisioned-by": "ebs.csi.aws.com"},
+          "finalizers": ["external-provisioner.volume.kubernetes.io/finalizer", "kubernetes.io/pv-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "capacity": {"storage": "10Gi"},
+          "claimRef": {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "name": "grafana",
+            "namespace": "monitoring",
+            "resourceVersion": "4512",
+            "uid": "7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e"
+          },
+          "csi": {
+            "driver": "ebs.csi.aws.com",
+            "fsType": "ext4",
+            "volumeAttributes": {"storage.kubernetes.io/csiProvisionerIdentity": "1759320000000-1234-ebs.csi.aws.com"},
+            "volumeHandle": "vol-0bbb3333cccc4444d"
+          },
+          "nodeAffinity": {
+            "required": {
+              "nodeSelectorTerms": [
+                {"matchExpressions": [{"key": "topology.kubernetes.io/zone", "operator": "In", "values": ["us-east-1b"]}]}
+              ]
+            }
+          },
+          "persistentVolumeReclaimPolicy": "Delete",
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem"
+        },
+        "status": {"phase": "Bound", "lastPhaseTransitionTime": "2026-10-01T12:01:00Z"}
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolume",
+        "metadata": {
+          "name": "pvc-3c3c3c3c-4d4d-4e4e-8f8f-1a1a1a1a1a1a",
+          "uid": "2c3d4e5f-1111-4000-8000-00000000a003",
+          "creationTimestamp": "2026-10-02T08:00:00Z",
+          "annotations": {"pv.kubernetes.io/provisioned-by": "ebs.csi.aws.com"},
+          "finalizers": ["external-provisioner.volume.kubernetes.io/finalizer", "kubernetes.io/pv-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "capacity": {"storage": "20Gi"},
+          "claimRef": {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "name": "scratch",
+            "namespace": "batch",
+            "resourceVersion": "5101",
+            "uid": "3c3c3c3c-4d4d-4e4e-8f8f-1a1a1a1a1a1a"
+          },
+          "csi": {
+            "driver": "ebs.csi.aws.com",
+            "fsType": "xfs",
+            "volumeHandle": "vol-0ccc5555dddd6666e"
+          },
+          "nodeAffinity": {
+            "required": {
+              "nodeSelectorTerms": [
+                {"matchExpressions": [{"key": "topology.ebs.csi.aws.com/zone", "operator": "In", "values": ["us-east-1a"]}]}
+              ]
+            }
+          },
+          "persistentVolumeReclaimPolicy": "Retain",
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem"
+        },
+        "status": {"phase": "Bound", "lastPhaseTransitionTime": "2026-10-02T08:00:00Z"}
+      }
+    ]
+  },
+  "persistentvolumeclaims": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "data-prometheus-0",
+          "namespace": "monitoring",
+          "uid": "5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f",
+          "resourceVersion": "4405",
+          "creationTimestamp": "2026-10-01T12:00:00Z",
+          "labels": {"app.kubernetes.io/name": "prometheus"},
+          "annotations": {
+            "pv.kubernetes.io/bind-completed": "yes",
+            "pv.kubernetes.io/bound-by-controller": "yes",
+            "volume.beta.kubernetes.io/storage-provisioner": "ebs.csi.aws.com",
+            "volume.kubernetes.io/selected-node": "ip-10-0-1-10.ec2.internal",
+            "volume.kubernetes.io/storage-provisioner": "ebs.csi.aws.com",
+            "example.com/backup": "daily"
+          },
+          "finalizers": ["kubernetes.io/pvc-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "resources": {"requests": {"storage": "100Gi"}},
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem",
+          "volumeName": "pvc-5f0c2a9e-1d2b-4c3a-9e8f-0a1b2c3d4e5f"
+        },
+        "status": {
+          "accessModes": ["ReadWriteOnce"],
+          "capacity": {"storage": "100Gi"},
+          "phase": "Bound"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "grafana",
+          "namespace": "monitoring",
+          "uid": "7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e",
+          "resourceVersion": "4515",
+          "creationTimestamp": "2026-10-01T12:00:55Z",
+          "labels": {"app.kubernetes.io/name": "grafana"},
+          "annotations": {
+            "pv.kubernetes.io/bind-completed": "yes",
+            "pv.kubernetes.io/bound-by-controller": "yes",
+            "volume.beta.kubernetes.io/storage-provisioner": "ebs.csi.aws.com",
+            "volume.kubernetes.io/selected-node": "ip-10-0-2-20.ec2.internal",
+            "volume.kubernetes.io/storage-provisioner": "ebs.csi.aws.com"
+          },
+          "finalizers": ["kubernetes.io/pvc-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "resources": {"requests": {"storage": "10Gi"}},
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem",
+          "volumeName": "pvc-7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e"
+        },
+        "status": {"accessModes": ["ReadWriteOnce"], "capacity": {"storage": "10Gi"}, "phase": "Bound"}
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "scratch",
+          "namespace": "batch",
+          "uid": "3c3c3c3c-4d4d-4e4e-8f8f-1a1a1a1a1a1a",
+          "resourceVersion": "5105",
+          "creationTimestamp": "2026-10-02T07:59:58Z",
+          "annotations": {
+            "pv.kubernetes.io/bind-completed": "yes",
+            "pv.kubernetes.io/bound-by-controller": "yes",
+            "volume.kubernetes.io/storage-provisioner": "ebs.csi.aws.com"
+          },
+          "finalizers": ["kubernetes.io/pvc-protection"]
+        },
+        "spec": {
+          "accessModes": ["ReadWriteOnce"],
+          "resources": {"requests": {"storage": "20Gi"}},
+          "storageClassName": "gp3",
+          "volumeMode": "Filesystem",
+          "volumeName": "pvc-3c3c3c3c-4d4d-4e4e-8f8f-1a1a1a1a1a1a"
+        },
+        "status": {"accessModes": ["ReadWriteOnce"], "capacity": {"storage": "20Gi"}, "phase": "Bound"}
+      }
+    ]
+  },
+  "pods": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "prometheus-0",
+          "namespace": "monitoring",
+          "uid": "9d9d9d9d-0000-4000-8000-0000000000p0",
+          "creationTimestamp": "2026-11-23T06:05:00Z",
+          "generateName": "prometheus-",
+          "labels": {"app.kubernetes.io/name": "prometheus", "apps.kubernetes.io/pod-index": "0", "statefulset.kubernetes.io/pod-name": "prometheus-0"},
+          "ownerReferences": [
+            {"apiVersion": "apps/v1", "kind": "StatefulSet", "name": "prometheus", "uid": "1e1e1e1e-0000-4000-8000-0000000005e7", "controller": true, "blockOwnerDeletion": true}
+          ]
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "prometheus",
+              "image": "quay.io/prometheus/prometheus:v3.1.0",
+              "resources": {"requests": {"cpu": "250m", "memory": "1Gi"}},
+              "volumeMounts": [
+                {"mountPath": "/prometheus", "name": "data"},
+                {"mountPath": "/var/run/secrets/kubernetes.io/serviceaccount", "name": "kube-api-access-x7k2p", "readOnly": true}
+              ]
+            }
+          ],
+          "hostname": "prometheus-0",
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "serviceAccountName": "prometheus",
+          "subdomain": "prometheus",
+          "tolerations": [
+            {"effect": "NoExecute", "key": "node.kubernetes.io/not-ready", "operator": "Exists", "tolerationSeconds": 300},
+            {"effect": "NoExecute", "key": "node.kubernetes.io/unreachable", "operator": "Exists", "tolerationSeconds": 300}
+          ],
+          "volumes": [
+            {"name": "data", "persistentVolumeClaim": {"claimName": "data-prometheus-0"}},
+            {"name": "kube-api-access-x7k2p", "projected": {"defaultMode": 420, "sources": [{"serviceAccountToken": {"expirationSeconds": 3607, "path": "token"}}]}}
+          ]
+        },
+        "status": {
+          "conditions": [
+            {"type": "PodScheduled", "status": "False", "reason": "Unschedulable", "lastTransitionTime": "2026-11-23T06:05:00Z",
+             "message": "0/3 nodes are available: 3 node(s) had volume node affinity conflict. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling."}
+          ],
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "grafana-6f8d9c7b5-q2w4e",
+          "namespace": "monitoring",
+          "uid": "9d9d9d9d-0000-4000-8000-0000000000g1",
+          "creationTimestamp": "2026-11-23T06:06:00Z",
+          "generateName": "grafana-6f8d9c7b5-",
+          "labels": {"app.kubernetes.io/name": "grafana", "pod-template-hash": "6f8d9c7b5"},
+          "ownerReferences": [
+            {"apiVersion": "apps/v1", "kind": "ReplicaSet", "name": "grafana-6f8d9c7b5", "uid": "1e1e1e1e-0000-4000-8000-0000000000r5", "controller": true, "blockOwnerDeletion": true}
+          ]
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "grafana",
+              "image": "docker.io/grafana/grafana:11.4.0",
+              "resources": {"requests": {"cpu": "100m", "memory": "256Mi"}},
+              "volumeMounts": [{"mountPath": "/var/lib/grafana", "name": "storage"}]
+            }
+          ],
+          "nodeName": "ip-10-0-2-20.ec2.internal",
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "tolerations": [
+            {"effect": "NoExecute", "key": "node.kubernetes.io/not-ready", "operator": "Exists", "tolerationSeconds": 300},
+            {"effect": "NoExecute", "key": "node.kubernetes.io/unreachable", "operator": "Exists", "tolerationSeconds": 300}
+          ],
+          "volumes": [
+            {"name": "storage", "persistentVolumeClaim": {"claimName": "grafana"}}
+          ]
+        },
+        "status": {
+          "conditions": [{"type": "Ready", "status": "True"}, {"type": "PodScheduled", "status": "True"}],
+          "phase": "Running",
+          "qosClass": "Burstable"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "report-29361600-h7j8k",
+          "namespace": "batch",
+          "uid": "9d9d9d9d-0000-4000-8000-0000000000j1",
+          "creationTimestamp": "2026-11-22T00:00:00Z",
+          "labels": {"batch.kubernetes.io/job-name": "report-29361600"},
+          "ownerReferences": [
+            {"apiVersion": "batch/v1", "kind": "Job", "name": "report-29361600", "uid": "1e1e1e1e-0000-4000-8000-0000000000j0", "controller": true, "blockOwnerDeletion": true}
+          ]
+        },
+        "spec": {
+          "containers": [{"name": "report", "image": "registry.example/report:2.0", "volumeMounts": [{"mountPath": "/scratch", "name": "scratch"}]}],
+          "restartPolicy": "Never",
+          "schedulerName": "default-scheduler",
+          "volumes": [{"name": "scratch", "persistentVolumeClaim": {"claimName": "scratch"}}]
+        },
+        "status": {"phase": "Succeeded"}
+      }
+    ]
+  },
+  "statefulsets": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "metadata": {
+          "name": "prometheus",
+          "namespace": "monitoring",
+          "uid": "1e1e1e1e-0000-4000-8000-0000000005e7",
+          "generation": 3,
+          "labels": {"app.kubernetes.io/name": "prometheus"}
+        },
+        "spec": {
+          "replicas": 1,
+          "serviceName": "prometheus",
+          "podManagementPolicy": "OrderedReady",
+          "persistentVolumeClaimRetentionPolicy": {"whenDeleted": "Retain", "whenScaled": "Retain"},
+          "selector": {"matchLabels": {"app.kubernetes.io/name": "prometheus"}},
+          "template": {"metadata": {"labels": {"app.kubernetes.io/name": "prometheus"}}, "spec": {"containers": [{"name": "prometheus", "image": "quay.io/prometheus/prometheus:v3.1.0"}]}},
+          "volumeClaimTemplates": [
+            {"apiVersion": "v1", "kind": "PersistentVolumeClaim", "metadata": {"name": "data"},
+             "spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": "100Gi"}}, "storageClassName": "gp3", "volumeMode": "Filesystem"}}
+          ]
+        },
+        "status": {"replicas": 1, "readyReplicas": 0, "currentReplicas": 1, "updatedReplicas": 1, "availableReplicas": 0, "observedGeneration": 3}
+      }
+    ]
+  },
+  "replicasets": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "metadata": {
+          "name": "grafana-6f8d9c7b5",
+          "namespace": "monitoring",
+          "uid": "1e1e1e1e-0000-4000-8000-0000000000r5",
+          "labels": {"app.kubernetes.io/name": "grafana", "pod-template-hash": "6f8d9c7b5"},
+          "ownerReferences": [
+            {"apiVersion": "apps/v1", "kind": "Deployment", "name": "grafana", "uid": "1e1e1e1e-0000-4000-8000-0000000000d1", "controller": true, "blockOwnerDeletion": true}
+          ]
+        },
+        "spec": {"replicas": 1, "selector": {"matchLabels": {"app.kubernetes.io/name": "grafana", "pod-template-hash": "6f8d9c7b5"}}},
+        "status": {"replicas": 1, "readyReplicas": 1, "availableReplicas": 1}
+      }
+    ]
+  },
+  "deployments": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "grafana",
+          "namespace": "monitoring",
+          "uid": "1e1e1e1e-0000-4000-8000-0000000000d1",
+          "generation": 2,
+          "labels": {"app.kubernetes.io/name": "grafana"}
+        },
+        "spec": {
+          "replicas": 1,
+          "strategy": {"type": "Recreate"},
+          "selector": {"matchLabels": {"app.kubernetes.io/name": "grafana"}},
+          "template": {"metadata": {"labels": {"app.kubernetes.io/name": "grafana"}}, "spec": {"containers": [{"name": "grafana", "image": "docker.io/grafana/grafana:11.4.0"}]}}
+        },
+        "status": {"replicas": 1, "readyReplicas": 1, "availableReplicas": 1, "updatedReplicas": 1, "observedGeneration": 2}
+      }
+    ]
+  },
+  "volumeattachments": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "storage.k8s.io/v1",
+        "kind": "VolumeAttachment",
+        "metadata": {
+          "name": "csi-0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "uid": "4a4a4a4a-0000-4000-8000-00000000va01",
+          "annotations": {"csi.alpha.kubernetes.io/node-id": "i-0b2b2b2b2b2b2b220"},
+          "finalizers": ["external-attacher/ebs-csi-aws-com"]
+        },
+        "spec": {
+          "attacher": "ebs.csi.aws.com",
+          "nodeName": "ip-10-0-2-20.ec2.internal",
+          "source": {"persistentVolumeName": "pvc-7a7a7a7a-2b2b-4c4c-8d8d-9e9e9e9e9e9e"}
+        },
+        "status": {"attached": true, "attachmentMetadata": {"devicePath": "/dev/xvdaa"}}
+      }
+    ]
+  }
+}
