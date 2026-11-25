@@ -1,0 +1,47 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -t . -v
+
+  action:
+    # Runs the composite action itself, against a kubectl stub that reports an empty cluster.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Stub kubectl
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/kubectl" <<'EOF'
+          #!/bin/sh
+          echo '{"apiVersion": "v1", "kind": "List", "items": []}'
+          EOF
+          chmod +x "$RUNNER_TEMP/bin/kubectl"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - id: detect
+        uses: ./
+        with:
+          mode: detect
+      - env:
+          STRANDED: ${{ steps.detect.outputs.stranded }}
+          REPORT: ${{ steps.detect.outputs.report }}
+        run: |
+          test "$STRANDED" = 0
+          python -c 'import json, sys; assert json.load(open(sys.argv[1]))["checked"] == 0' "$REPORT"
