@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from pvaz import __version__, relocate
+from pvaz import __version__, heal, relocate
 from pvaz.detect import detect, read_state, render
 from pvaz.ec2 import Ec2
 from pvaz.executor import CommandError, SubprocessExecutor
@@ -33,6 +33,11 @@ def build_parser():
     relocate_mode.add_argument("--to", metavar="ZONE")
     relocate_mode.add_argument("--apply", action="store_true")
     relocate_mode.add_argument("--timeout", type=int, default=1800)
+
+    heal_mode = modes.add_parser("heal", parents=[common], help="relocate every stranded volume")
+    heal_mode.add_argument("--namespace", help="only this namespace")
+    heal_mode.add_argument("--apply", action="store_true")
+    heal_mode.add_argument("--timeout", type=int, default=1800)
     return parser
 
 
@@ -70,6 +75,11 @@ def main(argv=None, executor=None, out=sys.stdout, clock=None):
             return 0
         if args.mode == "relocate":
             return _relocate(args, kube, ec2, clock, out)
+        if args.mode == "heal":
+            report = heal.heal(kube, ec2, apply=args.apply, namespace=args.namespace, clock=clock,
+                               timeout=args.timeout)
+            _emit(args, report, heal.render(report), out)
+            return 0 if heal.ok(report) else 1
     except CommandError as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 1
