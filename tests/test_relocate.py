@@ -98,6 +98,16 @@ class DryRunTest(unittest.TestCase):
         self.assertIn("--apply", out.getvalue())
         self.assertIn("us-east-1b", out.getvalue())
 
+    def test_text_report_lines_up_its_values(self):
+        out = io.StringIO()
+        main(["relocate", "--namespace", "monitoring", "--pvc", "data-prometheus-0", "--apply"],
+             executor=FakeWorld(), out=out, clock=FakeClock())
+        fields = [line for line in out.getvalue().splitlines()
+                  if line.startswith("  ") and not line.startswith("    ") and line.strip() != "steps:"]
+        self.assertIn("new volume: vol-00000000000000f03", [" ".join(f.split()) for f in fields])
+        columns = {len(f) - len(f.split(":", 1)[1].lstrip()) for f in fields}
+        self.assertEqual(len(columns), 1, "\n".join(fields))
+
     def test_restore_reclaim_step_is_left_out_when_the_old_policy_was_retain(self):
         world = FakeWorld()
         world.obj("pv", OLD_PV)["spec"]["persistentVolumeReclaimPolicy"] = "Retain"

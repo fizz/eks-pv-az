@@ -657,23 +657,26 @@ def render(report):
     where = "%s/%s" % (report.get("namespace"), report.get("pvc"))
     if report["result"] == "refused":
         return "REFUSED %s\n  why: %s\n" % (where, report["error"])
+    def field(label, value):
+        return "  %-11s %s" % (label + ":", value)
+
     lines = ["%s %s" % (report["result"].upper(), where),
-             "  pv:      %s" % report["pv"],
-             "  volume:  %s in %s -> %s" % (report["volume_id"], ", ".join(report["from_zones"]),
-                                            report["target_zone"]),
-             "  owners:  %s" % (", ".join("%s/%s (%d)" % (o["kind"], o["name"], o["replicas"])
-                                          for o in report["owners"]) or "none")]
+             field("pv", report["pv"]),
+             field("volume", "%s in %s -> %s" % (report["volume_id"], ", ".join(report["from_zones"]),
+                                                 report["target_zone"])),
+             field("owners", ", ".join("%s/%s (%d)" % (o["kind"], o["name"], o["replicas"])
+                                       for o in report["owners"]) or "none")]
     if report.get("attempt"):
-        lines.append("  attempt: %s%s" % (report["attempt"], " (resumed)" if report.get("resumed") else ""))
+        lines.append(field("attempt", report["attempt"] + (" (resumed)" if report.get("resumed") else "")))
     for key in ("snapshot", "new_volume", "new_pv"):
         if report.get(key):
-            lines.append("  %-8s %s" % (key.replace("_", " ") + ":", report[key]))
+            lines.append(field(key.replace("_", " "), report[key]))
     lines.append("  steps:")
     for s in report["steps"]:
         mark = "x" if s["done"] else ("!" if s["name"] == report.get("failed_step") else " ")
         lines.append("    [%s] %s" % (mark, s["name"]))
     if report.get("error"):
-        lines.append("  error:   %s" % report["error"])
+        lines.append(field("error", report["error"]))
     if not report["applied"]:
         lines.append("dry run: nothing was changed. Run again with --apply to carry it out.")
     return "\n".join(lines) + "\n"
