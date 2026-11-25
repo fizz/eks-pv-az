@@ -226,6 +226,12 @@ class Relocation:
         if verdict.status == "unevaluated":
             raise Refusal("%s: %s" % (where, verdict.reason))
         pods = state.claimants(namespace, claim)
+        finished = sorted(p["metadata"]["name"] for p in state.pods
+                          if p["metadata"].get("namespace") == namespace and claim in pod_claims(p)
+                          and p not in pods)
+        if finished:
+            raise Refusal("finished pod %s still references %s, and a claim cannot be deleted while a pod "
+                          "uses it; delete the pod and run again" % (", ".join(finished), where))
         if verdict.status == "unclaimed" and not to:
             raise Refusal("no pod uses the claim %s, so there is no zone to choose; pass --to" % where)
         if verdict.status == "ok" and not to:
@@ -297,11 +303,11 @@ class Relocation:
             parts.append("%s/%s=%s" % (owner["kind"], owner["name"], obj["metadata"].get("generation", 0)))
         return ",".join(sorted(parts)) or "none"
 
-    def _claimant_pods(self):
+    def _claimant_pods(self, finished_too=False):
         pods = self.kube.list("pods", namespace=self.namespace)
         return sorted(p["metadata"]["name"] for p in pods
                       if self.claim in pod_claims(p)
-                      and (p.get("status") or {}).get("phase") not in ("Succeeded", "Failed"))
+                      and (finished_too or (p.get("status") or {}).get("phase") not in ("Succeeded", "Failed")))
 
     def stale_reason(self, snapshot):
         """Why a snapshot of this attempt may miss writes, or None if it was taken after the last one."""
@@ -504,6 +510,10 @@ class Relocation:
             reason = self.stale_reason(self._snapshot(self.snapshot_id))
             if reason:
                 raise StepFailed("snapshot %s may miss writes: %s" % (self.snapshot_id, reason))
+            users = self._claimant_pods(finished_too=True)
+            if users:
+                raise StepFailed("pod %s still references the claim, so it cannot be deleted; delete the pod "
+                                 "and run again" % ", ".join(users))
             self.kube.delete("persistentvolumeclaim", self.claim, namespace=self.namespace)
 
         def gone():

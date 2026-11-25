@@ -251,6 +251,14 @@ class RefusalTest(unittest.TestCase):
     def test_missing_claim(self):
         self.assertRefused(FakeWorld(), pvc="nope", fragment="not found")
 
+    def test_finished_pod_that_still_references_the_claim(self):
+        # A Pod object that uses a claim keeps it from being deleted, even when it has finished.
+        world = FakeWorld()
+        world.obj("pod", "report-29361600-h7j8k", "batch")["metadata"]["namespace"] = "monitoring"
+        world.obj("pod", "report-29361600-h7j8k", "monitoring")["spec"]["volumes"][0]["persistentVolumeClaim"][
+            "claimName"] = "data-prometheus-0"
+        self.assertRefused(world, fragment="report-29361600-h7j8k")
+
     def test_unclaimed_volume_without_to(self):
         world = FakeWorld()
         world.k8s["pods"] = [p for p in world.k8s["pods"] if p["metadata"]["name"] != "prometheus-0"]
