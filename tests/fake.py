@@ -42,6 +42,24 @@ class Interrupted(BaseException):
     """The process died here."""
 
 
+class FakeClock:
+    """now() and sleep() without waiting; stamp() gives a new attempt id each call."""
+
+    def __init__(self):
+        self.t = 0.0
+        self.stamps = 0
+
+    def now(self):
+        return self.t
+
+    def sleep(self, seconds):
+        self.t += seconds
+
+    def stamp(self):
+        self.stamps += 1
+        return "20261125T1000%02dZ-test%02d" % (self.stamps, self.stamps)
+
+
 def merge_patch(target, patch):
     """RFC 7386 JSON merge patch."""
     if not isinstance(patch, dict):
@@ -232,10 +250,13 @@ class FakeWorld:
     def _patch(self, resource, name, namespace, patch):
         item = self._find(resource, name, namespace)
         before = (item.get("spec") or {}).get("replicas")
+        before_spec = copy.deepcopy(item.get("spec"))
         patched = merge_patch(item, patch)
         item.clear()
         item.update(patched)
         if resource in ("statefulsets", "deployments"):
+            if item.get("spec") != before_spec:
+                item["metadata"]["generation"] = item["metadata"].get("generation", 1) + 1
             after = item["spec"].get("replicas")
             if after == 0 and before != 0:
                 self._stop_workload(resource, item)
