@@ -1,0 +1,94 @@
+name: EBS volume zone repair
+description: >-
+  Find EBS-backed PersistentVolumes stranded in a zone where none of their pods can run,
+  and move them to a zone where they can. Dry run unless apply is true.
+author: Fizz Orange
+
+inputs:
+  mode:
+    description: "detect (read-only report), relocate (one claim) or heal (every stranded claim)"
+    required: true
+    default: detect
+  context:
+    description: "kube context to use; empty means the current context"
+    required: false
+    default: ""
+  region:
+    description: "AWS region of the volumes; empty means the aws CLI's region"
+    required: false
+    default: ""
+  namespace:
+    description: "relocate: namespace of the claim (required). detect and heal: only this namespace"
+    required: false
+    default: ""
+  pvc:
+    description: "relocate: name of the claim"
+    required: false
+    default: ""
+  to:
+    description: "relocate: target zone; empty lets the tool pick one where the pod can run"
+    required: false
+    default: ""
+  apply:
+    description: "relocate and heal: true carries out the changes; anything else is a dry run"
+    required: false
+    default: "false"
+
+outputs:
+  report:
+    description: "path of the JSON report"
+    value: ${{ steps.run.outputs.report }}
+  stranded:
+    description: "detect: stranded volumes found. heal: claims handled. relocate: empty"
+    value: ${{ steps.run.outputs.stranded }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+        update-environment: false
+      id: python
+
+    - id: run
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        PVAZ_PYTHON: ${{ steps.python.outputs.python-path }}
+        PVAZ_MODE: ${{ inputs.mode }}
+        PVAZ_CONTEXT: ${{ inputs.context }}
+        PVAZ_REGION: ${{ inputs.region }}
+        PVAZ_NAMESPACE: ${{ inputs.namespace }}
+        PVAZ_PVC: ${{ inputs.pvc }}
+        PVAZ_TO: ${{ inputs.to }}
+        PVAZ_APPLY: ${{ inputs.apply }}
+      run: |
+        set -uo pipefail
+        report="$RUNNER_TEMP/pv-az-report.json"
+        args=("$PVAZ_MODE" --report "$report")
+        [ -n "$PVAZ_CONTEXT" ] && args+=(--context "$PVAZ_CONTEXT")
+        [ -n "$PVAZ_REGION" ] && args+=(--region "$PVAZ_REGION")
+        [ -n "$PVAZ_NAMESPACE" ] && args+=(--namespace "$PVAZ_NAMESPACE")
+        case "$PVAZ_MODE" in
+          relocate)
+            args+=(--pvc "$PVAZ_PVC")
+            [ -n "$PVAZ_TO" ] && args+=(--to "$PVAZ_TO")
+            [ "$PVAZ_APPLY" = "true" ] && args+=(--apply)
+            ;;
+          heal)
+            [ "$PVAZ_APPLY" = "true" ] && args+=(--apply)
+            ;;
+          detect) ;;
+          *) echo "::error::mode must be detect, relocate or heal, not '$PVAZ_MODE'"; exit 2 ;;
+        esac
+        "$PVAZ_PYTHON" -m pvaz "${args[@]}"
+        status=$?
+        if [ -f "$report" ]; then
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+          "$PVAZ_PYTHON" -c 'import json, sys
+        doc = json.load(open(sys.argv[1]))
+        count = len(doc["stranded"]) if "stranded" in doc else len(doc.get("relocations", [])) if "relocations" in doc else ""
+        print("stranded=%s" % count)' "$report" >> "$GITHUB_OUTPUT"
+        fi
+        exit "$status"
