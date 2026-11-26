@@ -34,7 +34,7 @@ jobs:
           role-to-assume: arn:aws:iam::111122223333:role/pv-az
           aws-region: us-east-1
       - run: aws eks update-kubeconfig --name my-cluster --region us-east-1 --alias my-cluster
-      - uses: OWNER/pv-az@FULL_COMMIT_SHA # v0.1.0
+      - uses: fizz/eks-pv-az@FULL_COMMIT_SHA # v2.0.0
         id: heal
         with:
           mode: heal
@@ -67,7 +67,7 @@ The step fails (exit 1) when a relocation is refused, rolled back or failed, so 
 Requirements: Python 3.11 or later, `kubectl`, and the `aws` CLI v2. Nothing to install.
 
 ```sh
-git clone https://github.com/OWNER/pv-az && cd pv-az
+git clone https://github.com/fizz/eks-pv-az && cd eks-pv-az
 
 python -m pvaz detect --context my-cluster
 python -m pvaz relocate --context my-cluster --region us-east-1 \
