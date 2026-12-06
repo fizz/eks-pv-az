@@ -2,6 +2,7 @@ import io
 import json
 import unittest
 
+from pvaz import relocate as pvaz_relocate
 from pvaz.cli import main
 from tests.fake import FakeClock, FakeWorld, tags_of
 
@@ -344,6 +345,22 @@ class RollbackTest(unittest.TestCase):
         world2_code, report2 = relocate(world, "--apply")
         self.assertEqual(world2_code, 0, report2)
         assert_relocated(self, world)
+
+
+class RenderTest(unittest.TestCase):
+    def test_refused_report_renders_its_reason(self):
+        report = pvaz_relocate.refusal_report("monitoring", "data-prometheus-0",
+                                              "StatefulSet prometheus is controlled by Prometheus/main")
+        self.assertEqual(pvaz_relocate.render(report),
+                         "REFUSED monitoring/data-prometheus-0\n"
+                         "  why: StatefulSet prometheus is controlled by Prometheus/main\n")
+
+    def test_report_without_a_plan_renders_its_result_and_reason(self):
+        report = pvaz_relocate.refusal_report("monitoring", "data-prometheus-0", "kubectl get exited 1: Forbidden")
+        report["result"] = "failed"
+        self.assertEqual(pvaz_relocate.render(report),
+                         "FAILED monitoring/data-prometheus-0\n"
+                         "  why: kubectl get exited 1: Forbidden\n")
 
 
 if __name__ == "__main__":
