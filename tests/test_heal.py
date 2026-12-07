@@ -108,6 +108,42 @@ class HealTest(unittest.TestCase):
                                            ("monitoring", "data-prometheus-0", "done")])
         self.assertEqual(world.obj("statefulset", "worker", "batch")["spec"]["replicas"], 1)
 
+    def test_a_claim_that_fails_while_planning_is_reported_and_the_others_still_move(self):
+        world = with_stranded_worker(FakeWorld())
+        world.fail("kubectl get statefulsets prometheus", stderr="Forbidden")
+        code, report = heal(world, "--apply")
+        self.assertEqual(code, 1)
+        self.assertEqual(results(report), [("batch", "scratch", "done"),
+                                           ("monitoring", "data-prometheus-0", "failed")])
+        self.assertIn("Forbidden", report["relocations"][1]["error"])
+        self.assertEqual(world.obj("pvc", "scratch", "batch")["status"]["phase"], "Bound")
+
+    def test_text_output_shows_a_refused_claim_and_the_planned_one_in_full(self):
+        world = with_stranded_worker(FakeWorld())
+        world.obj("pod", "prometheus-0", "monitoring")["metadata"]["ownerReferences"][0]["kind"] = "CloneSet"
+        out = io.StringIO()
+        code = main(["heal"], executor=world, out=out, clock=FakeClock())
+        text = out.getvalue()
+        self.assertEqual(code, 1)
+        self.assertIn("REFUSED monitoring/data-prometheus-0\n  why: ", text)
+        self.assertIn("owner kind CloneSet", text)
+        self.assertIn("PLANNED batch/scratch", text)
+        self.assertIn("[ ] snapshot", text)
+        self.assertTrue(text.rstrip().endswith("heal (dry run): 1 planned, 1 refused"), text)
+
+    def test_text_output_shows_a_claim_that_failed_while_planning_and_the_planned_one_in_full(self):
+        world = with_stranded_worker(FakeWorld())
+        world.fail("kubectl get statefulsets prometheus", stderr="Forbidden")
+        out = io.StringIO()
+        code = main(["heal"], executor=world, out=out, clock=FakeClock())
+        text = out.getvalue()
+        self.assertEqual(code, 1)
+        self.assertIn("FAILED monitoring/data-prometheus-0\n  why: ", text)
+        self.assertIn("Forbidden", text)
+        self.assertIn("PLANNED batch/scratch", text)
+        self.assertIn("[ ] snapshot", text)
+        self.assertTrue(text.rstrip().endswith("heal (dry run): 1 failed, 1 planned"), text)
+
     def test_text_output_ends_with_a_summary(self):
         out = io.StringIO()
         code = main(["heal"], executor=FakeWorld(), out=out, clock=FakeClock())

@@ -655,8 +655,9 @@ def refusal_report(namespace, claim, error):
 
 def render(report):
     where = "%s/%s" % (report.get("namespace"), report.get("pvc"))
-    if report["result"] == "refused":
-        return "REFUSED %s\n  why: %s\n" % (where, report["error"])
+    if report["result"] == "refused" or "pv" not in report:
+        # No plan was made: a refusal, or a command that failed while planning (heal reports it as failed).
+        return "%s %s\n  why: %s\n" % (report["result"].upper(), where, report.get("error"))
     def field(label, value):
         return "  %-11s %s" % (label + ":", value)
 

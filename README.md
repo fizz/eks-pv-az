@@ -34,7 +34,7 @@ jobs:
           role-to-assume: arn:aws:iam::111122223333:role/pv-az
           aws-region: us-east-1
       - run: aws eks update-kubeconfig --name my-cluster --region us-east-1 --alias my-cluster
-      - uses: fizz/eks-pv-az@FULL_COMMIT_SHA # v2.0.0
+      - uses: fizz/eks-pv-az@FULL_COMMIT_SHA # v2.0.1
         id: heal
         with:
           mode: heal
